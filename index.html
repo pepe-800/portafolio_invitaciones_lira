@@ -158,14 +158,14 @@
         .card h3 {
             font-family: 'Playfair Display', serif;
             font-size: 1.32rem;
-            margin: 0 0 6px;
+            margin: 0 0 8px;
             color: #fff;
         }
         .card .meta {
-            font-size: 0.8rem;
+            font-size: 0.86rem;
             color: var(--muted);
-            margin-bottom: 16px;
-            word-break: break-all;
+            margin-bottom: 18px;
+            line-height: 1.45;
         }
         .actions {
             display: flex;
@@ -231,21 +231,21 @@
 <body>
     <header>
         <h1 class="brand">INVITACIONES DIGITALES LIRA</h1>
-        <p class="subtitle">Catálogo oficial de invitaciones digitales publicadas en vivo. Versiones finales filtradas y listas para mostrar a clientes.</p>
+        <p class="subtitle">Catálogo oficial de diseños y estilos publicados en vivo. Explora nuestras invitaciones interactivas para tu evento.</p>
         <div class="stats-bar" id="statsBar"></div>
     </header>
 
     <div class="controls">
         <div class="filters">
             <button class="filter-btn active" data-cat="all">Todas</button>
-            <button class="filter-btn" data-cat="boda">Bodas (Clientes)</button>
+            <button class="filter-btn" data-cat="boda">Bodas</button>
             <button class="filter-btn" data-cat="baby">Baby Shower & Revelación</button>
             <button class="filter-btn" data-cat="xv">XV Años</button>
             <button class="filter-btn" data-cat="demo">Demos & Plantillas</button>
         </div>
         <div class="search-box">
             <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="Buscar por nombre o temática...">
+            <input type="text" id="searchInput" placeholder="Buscar por estilo o temática...">
         </div>
     </div>
 
@@ -259,49 +259,49 @@
 
     <script>
         const projects = [
-            // BODAS DE CLIENTES (VERSIONES FINALES)
-            { name: "Luz & Emmanuel (Temática Medieval / Élfica)", cat: "boda", tag: "Boda", url: "https://boda-luz-y-emmanuel.netlify.app/", date: "Nov 2026" },
-            { name: "Karime & Adrián (Noche de Ensueño)", cat: "boda", tag: "Boda", url: "https://invitacion-boda-karime-y-adrian.netlify.app/", date: "May 2026" },
-            { name: "Kyndra & Camilo", cat: "boda", tag: "Boda", url: "https://kynmilo.netlify.app/", date: "Feb 2026" },
-            { name: "Astrid & Saúl (Versión Final)", cat: "boda", tag: "Boda", url: "https://astridandsaul-invitacion.netlify.app/", date: "Feb 2026" },
-            { name: "Ilse & José (Edición Papertime)", cat: "boda", tag: "Boda", url: "https://ilseandjose-invitacion-boda.netlify.app/", date: "Feb 2026" },
-            { name: "Aracely & Jorge (Versión Final)", cat: "boda", tag: "Boda", url: "https://bodaaracelyandjorge.netlify.app/", date: "Ene 2026" },
-            { name: "Ajelet-Sahar & Antonio (Versión Final)", cat: "boda", tag: "Boda", url: "https://boda-ajelet-sahar-and-antonio3.netlify.app/", date: "Dic 2025" },
-            { name: "Patricia & Eduardo (19 de Diciembre)", cat: "boda", tag: "Boda", url: "https://invitacionboda19diciembre.netlify.app/", date: "Nov 2025" },
-            { name: "Heidi & Miguel", cat: "boda", tag: "Boda", url: "https://bodaheidiandmiguel.netlify.app/", date: "Nov 2025" },
-            { name: "Alfredo & Zaidy (Versión Final)", cat: "boda", tag: "Boda", url: "https://bodaalfredoandzaidy6.netlify.app/", date: "Oct 2025" },
-            { name: "Karla & Roberto", cat: "boda", tag: "Boda", url: "https://bodakarlayroberto.netlify.app/", date: "Oct 2025" },
-            { name: "Christian (Edición Diamante)", cat: "boda", tag: "Boda", url: "https://christianwedding.netlify.app/", date: "Sep 2025" },
-            { name: "Corpus & Katia", cat: "boda", tag: "Boda", url: "https://bodacorpusykatia.netlify.app/", date: "Sep 2025" },
-            { name: "Karla (Edición Diamante)", cat: "boda", tag: "Boda", url: "https://karladiamante.netlify.app/", date: "Ago 2025" },
-            { name: "Julianna & Jonathan", cat: "boda", tag: "Boda", url: "https://boda-julianna-y-jonathan.netlify.app/", date: "Ago 2025" },
+            // BODAS (NOMBRES ANONIMIZADOS POR PRIVACIDAD)
+            { name: "Boda Temática Medieval / Élfica", cat: "boda", tag: "Boda", url: "https://boda-luz-y-emmanuel.netlify.app/", desc: "Estilo fantasía, grabados y guía de vestimenta." },
+            { name: "Boda Noche de Ensueño", cat: "boda", tag: "Boda", url: "https://invitacion-boda-karime-y-adrian.netlify.app/", desc: "Azul noche, detalles dorados y galería interactiva." },
+            { name: "Boda Esencia Romántica", cat: "boda", tag: "Boda", url: "https://kynmilo.netlify.app/", desc: "Diseño moderno con cuenta regresiva y confirmación." },
+            { name: "Boda Jardín Encantado", cat: "boda", tag: "Boda", url: "https://astridandsaul-invitacion.netlify.app/", desc: "Tonos naturales con detalles florales elegantes." },
+            { name: "Boda Edición Papertime", cat: "boda", tag: "Boda", url: "https://ilseandjose-invitacion-boda.netlify.app/", desc: "Estética editorial tipo periódico / revista." },
+            { name: "Boda Gala Nocturna", cat: "boda", tag: "Boda", url: "https://bodaaracelyandjorge.netlify.app/", desc: "Diseño elegante con itinerario y confirmación." },
+            { name: "Boda Elegancia Atemporal", cat: "boda", tag: "Boda", url: "https://boda-ajelet-sahar-and-antonio3.netlify.app/", desc: "Estilo clásico con mesa de regalos y mapa." },
+            { name: "Boda Invierno Mágico", cat: "boda", tag: "Boda", url: "https://invitacionboda19diciembre.netlify.app/", desc: "Diseño cálido de temporada decembrina." },
+            { name: "Boda Romance Clásico", cat: "boda", tag: "Boda", url: "https://bodaheidiandmiguel.netlify.app/", desc: "Tipografía caligráfica y música de fondo." },
+            { name: "Boda Imperial Dorada", cat: "boda", tag: "Boda", url: "https://bodaalfredoandzaidy6.netlify.app/", desc: "Acabados dorados, itinerario y control de pases." },
+            { name: "Boda Destello Elegante", cat: "boda", tag: "Boda", url: "https://bodakarlayroberto.netlify.app/", desc: "Estilo sofisticado con galería y ubicación." },
+            { name: "Boda Edición Diamante I", cat: "boda", tag: "Boda", url: "https://christianwedding.netlify.app/", desc: "Paquete completo con animación de apertura." },
+            { name: "Boda Tradición & Amor", cat: "boda", tag: "Boda", url: "https://bodacorpusykatia.netlify.app/", desc: "Diseño limpio con confirmación por WhatsApp." },
+            { name: "Boda Edición Diamante II", cat: "boda", tag: "Boda", url: "https://karladiamante.netlify.app/", desc: "Experiencia interactiva premium." },
+            { name: "Boda Brisa Romántica", cat: "boda", tag: "Boda", url: "https://boda-julianna-y-jonathan.netlify.app/", desc: "Tonos suaves y diseño minimalista." },
 
             // BABY SHOWER & REVELACIÓN
-            { name: "Baby Shower Emily Luciana (Versión Final)", cat: "baby", tag: "Baby Shower", url: "https://babyshoweremilyluciana.netlify.app/", date: "Dic 2025" },
-            { name: "Revelación de Género Bebé", cat: "baby", tag: "Revelación", url: "https://revelacionbebe.netlify.app/", date: "Sep 2025" },
-            { name: "Baby Shower Nancy Lira", cat: "baby", tag: "Baby Shower", url: "https://baby-shower-nancy-lira.netlify.app/", date: "Ago 2025" },
-            { name: "Baby Shower Demo Súper Básico (Imagen)", cat: "baby", tag: "Demo Baby", url: "https://babyshower-superbasic-img.netlify.app/", date: "Ago 2025" },
-            { name: "Baby Shower Demo Niño", cat: "baby", tag: "Demo Baby", url: "https://babyshower-demo-nino.netlify.app/", date: "Jul 2025" },
-            { name: "Baby Shower Demo Niña", cat: "baby", tag: "Demo Baby", url: "https://babyshower-demo-nina.netlify.app/", date: "Jul 2025" },
+            { name: "Baby Shower Dulce Espera", cat: "baby", tag: "Baby Shower", url: "https://babyshoweremilyluciana.netlify.app/", desc: "Diseño tierno con confirmación y mesa de regalos." },
+            { name: "Revelación de Género", cat: "baby", tag: "Revelación", url: "https://revelacionbebe.netlify.app/", desc: "Temática Niño o Niña interactiva." },
+            { name: "Baby Shower Encanto Pastel", cat: "baby", tag: "Baby Shower", url: "https://baby-shower-nancy-lira.netlify.app/", desc: "Estilo delicado con ubicación y música." },
+            { name: "Baby Shower Esencial (Imagen)", cat: "baby", tag: "Demo Baby", url: "https://babyshower-superbasic-img.netlify.app/", desc: "Formato práctico directo en una sola vista." },
+            { name: "Baby Shower Temática Niño", cat: "baby", tag: "Demo Baby", url: "https://babyshower-demo-nino.netlify.app/", desc: "Tonos azul cielo y detalles infantiles." },
+            { name: "Baby Shower Temática Niña", cat: "baby", tag: "Demo Baby", url: "https://babyshower-demo-nina.netlify.app/", desc: "Tonos rosa pastel y flores suaves." },
 
             // XV AÑOS
-            { name: "XV Años Demo Moderno", cat: "xv", tag: "XV Años", url: "https://demoxvyears.netlify.app/", date: "Nov 2025" },
-            { name: "XV Años Demo Clásico", cat: "xv", tag: "XV Años", url: "https://xv-demo.netlify.app/", date: "Nov 2025" },
+            { name: "XV Años Gala Moderna", cat: "xv", tag: "XV Años", url: "https://demoxvyears.netlify.app/", desc: "Diseño juvenil con música, galería y pases." },
+            { name: "XV Años Princesa Clásica", cat: "xv", tag: "XV Años", url: "https://xv-demo.netlify.app/", desc: "Estética elegante para quinceañera." },
 
             // DEMOS Y PLANTILLAS DE BODA
-            { name: "Demo Clásico v2", cat: "demo", tag: "Demo", url: "https://democlasic2.netlify.app/", date: "Nov 2025" },
-            { name: "Paquete Clásico 2", cat: "demo", tag: "Demo", url: "https://clasicpaquete2.netlify.app/", date: "Nov 2025" },
-            { name: "Demo Clásico", cat: "demo", tag: "Demo", url: "https://democlas.netlify.app/", date: "Nov 2025" },
-            { name: "Demo Boda 01", cat: "demo", tag: "Demo", url: "https://demoboda01.netlify.app/", date: "Oct 2025" },
-            { name: "Demo Boda 02", cat: "demo", tag: "Demo", url: "https://demoboda02.netlify.app/", date: "Oct 2025" },
-            { name: "Demo Boda 06", cat: "demo", tag: "Demo", url: "https://demoboda06.netlify.app/", date: "Oct 2025" },
-            { name: "Demo Boda Diamante 01", cat: "demo", tag: "Demo", url: "https://diamonddemo01.netlify.app/", date: "Oct 2025" },
-            { name: "Demo Boda 10", cat: "demo", tag: "Demo", url: "https://demoboda10.netlify.app/", date: "Oct 2025" },
-            { name: "Demo Boda 09", cat: "demo", tag: "Demo", url: "https://demoboda09.netlify.app/", date: "Oct 2025" },
-            { name: "Demo Boda 08", cat: "demo", tag: "Demo", url: "https://demoboda08.netlify.app/", date: "Sep 2025" },
-            { name: "Demo Boda 07", cat: "demo", tag: "Demo", url: "https://demoboda07.netlify.app/", date: "Sep 2025" },
-            { name: "Modelo Boda 2", cat: "demo", tag: "Demo", url: "https://demo-boda-2.netlify.app/", date: "Ago 2025" },
-            { name: "Modelo Boda 1", cat: "demo", tag: "Demo", url: "https://demo-boda.netlify.app/", date: "Jul 2025" }
+            { name: "Demo Clásico v2", cat: "demo", tag: "Demo", url: "https://democlasic2.netlify.app/", desc: "Plantilla clásica renovada." },
+            { name: "Paquete Clásico 2", cat: "demo", tag: "Demo", url: "https://clasicpaquete2.netlify.app/", desc: "Diseño práctico y funcional." },
+            { name: "Demo Clásico", cat: "demo", tag: "Demo", url: "https://democlas.netlify.app/", desc: "Estilo tradicional elegante." },
+            { name: "Demo Boda Diamante 01", cat: "demo", tag: "Demo", url: "https://diamonddemo01.netlify.app/", desc: "Plantilla de paquete Diamante." },
+            { name: "Demo Boda 01", cat: "demo", tag: "Demo", url: "https://demoboda01.netlify.app/", desc: "Modelo de demostración 01." },
+            { name: "Demo Boda 02", cat: "demo", tag: "Demo", url: "https://demoboda02.netlify.app/", desc: "Modelo de demostración 02." },
+            { name: "Demo Boda 06", cat: "demo", tag: "Demo", url: "https://demoboda06.netlify.app/", desc: "Modelo de demostración 06." },
+            { name: "Demo Boda 07", cat: "demo", tag: "Demo", url: "https://demoboda07.netlify.app/", desc: "Modelo de demostración 07." },
+            { name: "Demo Boda 08", cat: "demo", tag: "Demo", url: "https://demoboda08.netlify.app/", desc: "Modelo de demostración 08." },
+            { name: "Demo Boda 09", cat: "demo", tag: "Demo", url: "https://demoboda09.netlify.app/", desc: "Modelo de demostración 09." },
+            { name: "Demo Boda 10", cat: "demo", tag: "Demo", url: "https://demoboda10.netlify.app/", desc: "Modelo de demostración 10." },
+            { name: "Modelo Boda 2", cat: "demo", tag: "Demo", url: "https://demo-boda-2.netlify.app/", desc: "Plantilla base modelo 2." },
+            { name: "Modelo Boda 1", cat: "demo", tag: "Demo", url: "https://demo-boda.netlify.app/", desc: "Plantilla base modelo 1." }
         ];
 
         const grid = document.getElementById("catalogGrid");
@@ -316,7 +316,7 @@
             const cXv = projects.filter(p => p.cat === "xv").length;
             const cDemo = projects.filter(p => p.cat === "demo").length;
             statsBar.innerHTML = `
-                <span><strong>${projects.length}</strong> Invitaciones Activas</span>
+                <span><strong>${projects.length}</strong> Diseños Disponibles</span>
                 <span>•</span>
                 <span>💍 ${cBoda} Bodas</span>
                 <span>👶 ${cBaby} Baby/Rev</span>
@@ -329,16 +329,16 @@
             const q = searchInput.value.trim().toLowerCase();
             const list = projects.filter(p => {
                 const matchCat = currentCat === "all" || p.cat === currentCat;
-                const matchText = !q || p.name.toLowerCase().includes(q) || p.url.toLowerCase().includes(q);
+                const matchText = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
                 return matchCat && matchText;
             });
 
             grid.innerHTML = list.map(p => `
                 <article class="card">
                     <div>
-                        <span class="badge badge-${p.cat}">${p.tag} • ${p.date}</span>
+                        <span class="badge badge-${p.cat}">${p.tag}</span>
                         <h3>${p.name}</h3>
-                        <div class="meta">${p.url}</div>
+                        <div class="meta">${p.desc}</div>
                     </div>
                     <div class="actions">
                         <a href="${p.url}" target="_blank" class="btn-open">
