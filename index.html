@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Oficial — Invitaciones Digitales Lira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #080d1a;
+            --bg-card: #10192d;
+            --gold: #e5c365;
+            --gold-soft: rgba(229, 195, 101, 0.25);
+            --text: #eef2f7;
+            --muted: #98a6bd;
+            --accent: #25d366;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #13203d 0%, var(--bg) 60%);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+        }
+        header {
+            text-align: center;
+            padding: 48px 20px 28px;
+            border-bottom: 1px solid var(--gold-soft);
+        }
+        .brand {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.7rem, 4vw, 2.7rem);
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin: 0 0 8px;
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.98rem;
+            max-width: 680px;
+            margin: 0 auto 22px;
+            line-height: 1.5;
+        }
+        .stats-bar {
+            display: inline-flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--gold-soft);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+        .controls {
+            max-width: 1200px;
+            margin: 28px auto 10px;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-btn {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--gold-soft);
+            color: var(--text);
+            padding: 9px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold);
+            color: #080d1a;
+            border-color: var(--gold);
+            font-weight: 700;
+        }
+        .search-box {
+            position: relative;
+            min-width: 250px;
+            flex: 1;
+            max-width: 340px;
+        }
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            border-radius: 999px;
+            border: 1px solid var(--gold-soft);
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .search-box input:focus {
+            border-color: var(--gold);
+        }
+        .grid {
+            max-width: 1200px;
+            margin: 24px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-soft);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+        }
+        .badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+        .badge-boda { background: rgba(229, 195, 101, 0.16); color: var(--gold); border: 1px solid rgba(229, 195, 101, 0.4); }
+        .badge-xv { background: rgba(236, 72, 153, 0.16); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.4); }
+        .badge-baby { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+        .badge-demo { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.4); }
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.32rem;
+            margin: 0 0 6px;
+            color: #fff;
+        }
+        .card .meta {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+            word-break: break-all;
+        }
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+        .btn-open {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            background: var(--gold);
+            color: #080d1a;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 10px 12px;
+            border-radius: 10px;
+            transition: opacity 0.2s;
+        }
+        .btn-open:hover { opacity: 0.9; }
+        .btn-copy {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--gold-soft);
+            color: var(--gold);
+            border-radius: 10px;
+            padding: 0 13px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .btn-copy:hover {
+            background: rgba(229, 195, 101, 0.15);
+            border-color: var(--gold);
+        }
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--accent);
+            color: #08120c;
+            font-weight: 700;
+            padding: 10px 22px;
+            border-radius: 999px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        footer {
+            text-align: center;
+            padding: 26px 20px;
+            border-top: 1px solid var(--gold-soft);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        footer a { color: var(--gold); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="brand">INVITACIONES DIGITALES LIRA</h1>
+        <p class="subtitle">Catálogo oficial de invitaciones digitales publicadas en vivo. Versiones finales filtradas y listas para mostrar a clientes.</p>
+        <div class="stats-bar" id="statsBar"></div>
+    </header>
+
+    <div class="controls">
+        <div class="filters">
+            <button class="filter-btn active" data-cat="all">Todas</button>
+            <button class="filter-btn" data-cat="boda">Bodas (Clientes)</button>
+            <button class="filter-btn" data-cat="baby">Baby Shower & Revelación</button>
+            <button class="filter-btn" data-cat="xv">XV Años</button>
+            <button class="filter-btn" data-cat="demo">Demos & Plantillas</button>
+        </div>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar por nombre o temática...">
+        </div>
+    </div>
+
+    <main class="grid" id="catalogGrid"></main>
+
+    <div class="toast" id="toast">¡Enlace copiado para WhatsApp!</div>
+
+    <footer>
+        Invitaciones Digitales Lira • <a href="https://www.instagram.com/invitaciones_digitales_lira" target="_blank">@invitaciones_digitales_lira</a>
+    </footer>
+
+    <script>
+        const projects = [
+            // BODAS DE CLIENTES (VERSIONES FINALES)
+            { name: "Luz & Emmanuel (Temática Medieval / Élfica)", cat: "boda", tag: "Boda", url: "https://boda-luz-y-emmanuel.netlify.app/", date: "Nov 2026" },
+            { name: "Karime & Adrián (Noche de Ensueño)", cat: "boda", tag: "Boda", url: "https://invitacion-boda-karime-y-adrian.netlify.app/", date: "May 2026" },
+            { name: "Kyndra & Camilo", cat: "boda", tag: "Boda", url: "https://kynmilo.netlify.app/", date: "Feb 2026" },
+            { name: "Astrid & Saúl (Versión Final)", cat: "boda", tag: "Boda", url: "https://astridandsaul-invitacion.netlify.app/", date: "Feb 2026" },
+            { name: "Ilse & José (Edición Papertime)", cat: "boda", tag: "Boda", url: "https://ilseandjose-invitacion-boda.netlify.app/", date: "Feb 2026" },
+            { name: "Aracely & Jorge (Versión Final)", cat: "boda", tag: "Boda", url: "https://bodaaracelyandjorge.netlify.app/", date: "Ene 2026" },
+            { name: "Ajelet-Sahar & Antonio (Versión Final)", cat: "boda", tag: "Boda", url: "https://boda-ajelet-sahar-and-antonio3.netlify.app/", date: "Dic 2025" },
+            { name: "Patricia & Eduardo (19 de Diciembre)", cat: "boda", tag: "Boda", url: "https://invitacionboda19diciembre.netlify.app/", date: "Nov 2025" },
+            { name: "Heidi & Miguel", cat: "boda", tag: "Boda", url: "https://bodaheidiandmiguel.netlify.app/", date: "Nov 2025" },
+            { name: "Alfredo & Zaidy (Versión Final)", cat: "boda", tag: "Boda", url: "https://bodaalfredoandzaidy6.netlify.app/", date: "Oct 2025" },
+            { name: "Karla & Roberto", cat: "boda", tag: "Boda", url: "https://bodakarlayroberto.netlify.app/", date: "Oct 2025" },
+            { name: "Christian (Edición Diamante)", cat: "boda", tag: "Boda", url: "https://christianwedding.netlify.app/", date: "Sep 2025" },
+            { name: "Corpus & Katia", cat: "boda", tag: "Boda", url: "https://bodacorpusykatia.netlify.app/", date: "Sep 2025" },
+            { name: "Karla (Edición Diamante)", cat: "boda", tag: "Boda", url: "https://karladiamante.netlify.app/", date: "Ago 2025" },
+            { name: "Julianna & Jonathan", cat: "boda", tag: "Boda", url: "https://boda-julianna-y-jonathan.netlify.app/", date: "Ago 2025" },
+
+            // BABY SHOWER & REVELACIÓN
+            { name: "Baby Shower Emily Luciana (Versión Final)", cat: "baby", tag: "Baby Shower", url: "https://babyshoweremilyluciana.netlify.app/", date: "Dic 2025" },
+            { name: "Revelación de Género Bebé", cat: "baby", tag: "Revelación", url: "https://revelacionbebe.netlify.app/", date: "Sep 2025" },
+            { name: "Baby Shower Nancy Lira", cat: "baby", tag: "Baby Shower", url: "https://baby-shower-nancy-lira.netlify.app/", date: "Ago 2025" },
+            { name: "Baby Shower Demo Súper Básico (Imagen)", cat: "baby", tag: "Demo Baby", url: "https://babyshower-superbasic-img.netlify.app/", date: "Ago 2025" },
+            { name: "Baby Shower Demo Niño", cat: "baby", tag: "Demo Baby", url: "https://babyshower-demo-nino.netlify.app/", date: "Jul 2025" },
+            { name: "Baby Shower Demo Niña", cat: "baby", tag: "Demo Baby", url: "https://babyshower-demo-nina.netlify.app/", date: "Jul 2025" },
+
+            // XV AÑOS
+            { name: "XV Años Demo Moderno", cat: "xv", tag: "XV Años", url: "https://demoxvyears.netlify.app/", date: "Nov 2025" },
+            { name: "XV Años Demo Clásico", cat: "xv", tag: "XV Años", url: "https://xv-demo.netlify.app/", date: "Nov 2025" },
+
+            // DEMOS Y PLANTILLAS DE BODA
+            { name: "Demo Clásico v2", cat: "demo", tag: "Demo", url: "https://democlasic2.netlify.app/", date: "Nov 2025" },
+            { name: "Paquete Clásico 2", cat: "demo", tag: "Demo", url: "https://clasicpaquete2.netlify.app/", date: "Nov 2025" },
+            { name: "Demo Clásico", cat: "demo", tag: "Demo", url: "https://democlas.netlify.app/", date: "Nov 2025" },
+            { name: "Demo Boda 01", cat: "demo", tag: "Demo", url: "https://demoboda01.netlify.app/", date: "Oct 2025" },
+            { name: "Demo Boda 02", cat: "demo", tag: "Demo", url: "https://demoboda02.netlify.app/", date: "Oct 2025" },
+            { name: "Demo Boda 06", cat: "demo", tag: "Demo", url: "https://demoboda06.netlify.app/", date: "Oct 2025" },
+            { name: "Demo Boda Diamante 01", cat: "demo", tag: "Demo", url: "https://diamonddemo01.netlify.app/", date: "Oct 2025" },
+            { name: "Demo Boda 10", cat: "demo", tag: "Demo", url: "https://demoboda10.netlify.app/", date: "Oct 2025" },
+            { name: "Demo Boda 09", cat: "demo", tag: "Demo", url: "https://demoboda09.netlify.app/", date: "Oct 2025" },
+            { name: "Demo Boda 08", cat: "demo", tag: "Demo", url: "https://demoboda08.netlify.app/", date: "Sep 2025" },
+            { name: "Demo Boda 07", cat: "demo", tag: "Demo", url: "https://demoboda07.netlify.app/", date: "Sep 2025" },
+            { name: "Modelo Boda 2", cat: "demo", tag: "Demo", url: "https://demo-boda-2.netlify.app/", date: "Ago 2025" },
+            { name: "Modelo Boda 1", cat: "demo", tag: "Demo", url: "https://demo-boda.netlify.app/", date: "Jul 2025" }
+        ];
+
+        const grid = document.getElementById("catalogGrid");
+        const statsBar = document.getElementById("statsBar");
+        const searchInput = document.getElementById("searchInput");
+        const toast = document.getElementById("toast");
+        let currentCat = "all";
+
+        function renderStats() {
+            const cBoda = projects.filter(p => p.cat === "boda").length;
+            const cBaby = projects.filter(p => p.cat === "baby").length;
+            const cXv = projects.filter(p => p.cat === "xv").length;
+            const cDemo = projects.filter(p => p.cat === "demo").length;
+            statsBar.innerHTML = `
+                <span><strong>${projects.length}</strong> Invitaciones Activas</span>
+                <span>•</span>
+                <span>💍 ${cBoda} Bodas</span>
+                <span>👶 ${cBaby} Baby/Rev</span>
+                <span>👑 ${cXv} XV Años</span>
+                <span>✨ ${cDemo} Demos</span>
+            `;
+        }
+
+        function render() {
+            const q = searchInput.value.trim().toLowerCase();
+            const list = projects.filter(p => {
+                const matchCat = currentCat === "all" || p.cat === currentCat;
+                const matchText = !q || p.name.toLowerCase().includes(q) || p.url.toLowerCase().includes(q);
+                return matchCat && matchText;
+            });
+
+            grid.innerHTML = list.map(p => `
+                <article class="card">
+                    <div>
+                        <span class="badge badge-${p.cat}">${p.tag} • ${p.date}</span>
+                        <h3>${p.name}</h3>
+                        <div class="meta">${p.url}</div>
+                    </div>
+                    <div class="actions">
+                        <a href="${p.url}" target="_blank" class="btn-open">
+                            <i class="fas fa-external-link-alt"></i> Ver Invitación
+                        </a>
+                        <button type="button" class="btn-copy" onclick="copyUrl('${p.url}')" title="Copiar enlace">
+                            <i class="far fa-copy"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        window.copyUrl = function(url) {
+            navigator.clipboard.writeText(url).then(() => {
+                toast.classList.add("show");
+                setTimeout(() => toast.classList.remove("show"), 2000);
+            });
+        };
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentCat = btn.dataset.cat;
+                render();
+            });
+        });
+
+        searchInput.addEventListener("input", render);
+
+        renderStats();
+        render();
+    </script>
+</body>
+</html>
